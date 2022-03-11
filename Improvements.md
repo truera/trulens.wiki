@@ -22,6 +22,7 @@
 # Documentation/Examples
 
 * Example of NLP model from tfhub.
+* Examples of NLP model internal attributions (considering "embeddings" to be input here).
 
 # Fix Known bugs
 
