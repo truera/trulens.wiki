@@ -11,7 +11,15 @@
   * rnn time index handling (see pytorch fprop)
   * numpy return (see tf2 fprop)
 
-# Known bugs
+# Features
+
+* Interventions on multiple layers.
+
+# Documentation/Examples
+
+* Example of NLP model from tfhub.
+
+# Fix Known bugs
 
   * Non-deterministic outputs even when using CPU only.
 
