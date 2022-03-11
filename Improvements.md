@@ -1,0 +1,18 @@
+# Visualizations
+
+* Add option for different output formats: html, latex, ...
+* Add some configuration of output formatting within a format: colors, etc.
+
+# Backends Parity
+
+* Implement all common options for all backends; most relevant method is fprop.
+
+  * keyword argument handling (see pytorch fprop)
+  * rnn time index handling (see pytorch fprop)
+  * numpy return (see tf2 fprop)
+
+# Known bugs
+
+  * Non-deterministic outputs even when using CPU only.
+
+# 
