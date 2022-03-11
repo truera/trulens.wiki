@@ -25,6 +25,6 @@
 
 # Fix Known bugs
 
-  * (#62) Non-deterministic outputs even when using CPU only.
+  * ([Issue](https://github.com/truera/trulens/issues/62)) Non-deterministic outputs even when using CPU only.
 
 # 
