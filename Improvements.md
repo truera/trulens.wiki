@@ -1,3 +1,7 @@
+# API Design
+
+* Should `InputInfluence` (emphasis on "input") handle embeddings as if they are "inputs"? Alternatively can create new class for such the situation or just suggest to use `InternalInfluence`. 
+
 # Visualizations
 
 * Add option for different output formats: html, latex, ...
