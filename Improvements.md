@@ -25,6 +25,6 @@
 
 # Fix Known bugs
 
-  * Non-deterministic outputs even when using CPU only.
+  * (#62) Non-deterministic outputs even when using CPU only.
 
 # 
