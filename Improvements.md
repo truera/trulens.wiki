@@ -15,6 +15,10 @@
 
 * Interventions on multiple layers.
 
+# Code Quality
+
+* Factor out redundancies especially between the backends.
+
 # Documentation/Examples
 
 * Example of NLP model from tfhub.
