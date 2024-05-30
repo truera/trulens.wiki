@@ -1,0 +1,1 @@
+_TruLens-Explain_ is a library for explaining deep neural networks. It is not the same tool as _TruLens-Eval_ which is focused on monitoring LLM apps.
