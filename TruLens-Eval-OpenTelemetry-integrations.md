@@ -48,9 +48,17 @@ We split OTEL integration into two related goals: integration of tracing methodo
 
 - Call stack walking (TruLens) vs. Context Variables (OTEL). OTEL instrumentation packages, at least the ones coming from within the OTEL project, do not rely on inspecting the call stack to collect the necessary information to create spans.
 
-- No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead.
+- No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead. The approach in this integration work is thus:
 
-- Typically static instrumentation in OTEL vs. dynamic in TruLens. That is, OTEL instrumentation is not aware of live objects/instances of a particular component type such as a Retriever component within an App. This information, however, is crucial in TruLens for properly addressing feedback function inputs.
+  - Produce a new trace_id for each use of the _TruLens-Eval_ context manager. This trace_id will annotate all spans that are produced during the evaluation of the in-context computation (unless they include a nested TruLens context manager). TBD: whether trace_id should be used for current record_id is to be determined. 
+
+  - When creating a new span, if no TruLens-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
+
+  - Each instrumented method produces a SpanMethodCall whose parent is either the SpanRoot above or some other SpanMethodCall.
+
+  - When the TruLens context manager exits, additional logic is invoked to process each SpanRoot in a manner that existing Records are processed (i.e. database outputs, feedback function evaluation or queuing).
+
+- Typically static instrumentation in OTEL vs. dynamic in TruLens. That is, OTEL instrumentation is not aware of live objects/instances of a particular component type such as a Retriever component within an App. This information, however, is crucial in TruLens for properly addressing feedback function inputs. Exceptions exists such as [FastAPI Instrumentation](https://opentelemetry-python-contrib.readthedocs.io/en/latest/_modules/opentelemetry/instrumentation/fastapi.html#FastAPIInstrumentor).
 
 ## Data (Span) Integration
 
