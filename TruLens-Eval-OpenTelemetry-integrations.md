@@ -50,6 +50,23 @@ We split OTEL integration into two related goals: integration of tracing methodo
 
 - No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead. The approach in this integration work is thus:
 
+  ```python
+  from trulens_eval.trace import Tracer, TracerProvider
+  tp = TracerProvider()
+
+  with tp.trace() as tracer:
+      with tracer.method() as span1:
+          print(type(span1), span1)
+
+      with tp.trace() as inner_tracer:
+
+          with tracer.method() as span2:
+              print(type(span2), span2)
+
+          with inner_tracer.method() as span3:
+              print(type(span3), span3)
+  ```
+
   - Produce a new trace_id for each use of the _TruLens-Eval_ context manager. This trace_id will annotate all spans that are produced during the evaluation of the in-context computation (unless they include a nested TruLens context manager). TBD: whether trace_id should be used for current record_id is to be determined. 
 
   - When creating a new span, if no TruLens-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
