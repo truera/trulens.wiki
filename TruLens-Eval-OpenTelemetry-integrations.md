@@ -138,9 +138,9 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
   - _Sub Task 1.1_ -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Records](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
-  - _Sub Task 1.2_ -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
+  - _Sub Task 1.2_ -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries. A relevant example is the [OTEL OpenAI instrumentor](https://github.com/cartermp/opentelemetry-instrument-openai-py).
 
-  - _Sub Task 1.3_ -- Compatibility Checkpoint: Traces include OTEL Spans from across the network.
+  - _Sub Task 1.3_ -- Compatibility Checkpoint: Traces include OTEL Spans from across the network. TBD: Evaluation setup/tools.
 
 - __Task 2__ -- OTEL-Compatible Spans and Span categorization. 
 
