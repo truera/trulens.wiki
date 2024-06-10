@@ -65,10 +65,12 @@ We split OTEL integration into two related goals: integration of tracing methodo
 
       with tru_app2 as recorder2
         _ = app.invoke(...) # call span 3 -> root span 3 -> global root
-      # call span 3 exported when tru_app2 recording context is closed
+      # call span 3, root span 3 exported when tru_app2 recording context is closed
 
       _ = app1.invoke(...) # call span 4 -> root span 4 -> global root
-  # call spans 1,2, 4 exported when tru_app1 recording context is closed
+  # call spans 1,2, 4, root spans 1, 2, 4 exported when tru_app1 recording context is closed
+
+  # Note: whether or not global root span gets exported is determined by OTEL configuration outside of TruLens. 
   ```
 
   The approach in this integration work is thus:
