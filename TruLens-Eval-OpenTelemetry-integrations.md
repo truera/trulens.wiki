@@ -18,6 +18,8 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) and [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/llm-spans/) describe common types of computations observed as _Spans_ and fields they are to populate to describe those computations. 
 
+  Note that competing conventions for Span types and attributes exists like Arize's [OpenInference specs](https://github.com/Arize-ai/openinference/tree/main/spec).
+
 - __(Relevance TBD)__ [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency. Feedback in _TruLens-Eval_ are, in the general case, meant to be evaluated after and independently of an app's normal operation. For these reasons, use of metrics as part of this integrations work is uncertain.
 
 - __(Relevance TBD)__ [Collector](https://opentelemetry.io/docs/collector/)
