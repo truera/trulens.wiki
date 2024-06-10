@@ -1,5 +1,3 @@
-# TruLens-Eval/OpenTelemetry integrations
-
 The goal of this work is the integration of OTEL conventions, sdk, and api into TruLens-Eval. OTEL is a complex ecosystem supporting observability in software systems. We need to review aspects of OTEL relevant to this work:
 
 ## What is OpenTelemetry (OTEL)?
