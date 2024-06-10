@@ -150,13 +150,13 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
   - _Sub Task 2.3_ -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. The [OpenSearch for Trace analytics](https://opensearch.org/docs/latest/data-prepper/common-use-cases/trace-analytics/) pipeline may be used for evaluating this checkpoint.
 
-- (__Task 1__, __Task 2__) -> __Task 3__ -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
+- (__Task 1__, __Task 2__) -> __Task 3__ -- Integrate Tasks 1 and 2 into one coherent system with no [Record](https://www.trulens.org/trulens_eval/api/record/) intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
 
   - _Sub Task 3.2_ -- Direct OTEL-compatible tracing to OTEL-compatible Spans.
 
   - _Sub Task 3.3_ -- Categorization of Spans. Note that categorization is intentionally separated from the above sub tasks as categorization may involve computational effort that might otherwise burden the instrumented apps.
 
-- (TBD, __Task 3__) -> __Task 4__. Compatibility with Record, RecordAppCallMethod. The use of the existing data structures post-integration is to be determined. Conversions for backwards compatibility may be necessary to limit negative impact on existing users.
+- (TBD, __Task 3__) -> __Task 4__. Compatibility with [Record](https://www.trulens.org/trulens_eval/api/record/), [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall). The use of the existing data structures post-integration is to be determined. Conversions for backwards compatibility may be necessary to limit negative impact on existing users.
 
 - (TBD, __Task 3__) -> __Task 5__. Feedback functions as Metrics. 
 
@@ -164,13 +164,13 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 - 2024-06-07
 
-  - _Sub Task 2.2_ (TruCustomApp -> OTEL Span)
+  - _Sub Task 2.2_ ([TruCustomApp](https://www.trulens.org/trulens_eval/api/app/trucustom/) -> OTEL Span)
 
 - 2024-06-15
 
   - _Sub Task 1.1_ (OTEL-like Tracing)
 
-  - _Sub Task 2.1_ (Record -> Span Categories)
+  - _Sub Task 2.1_ ([Record](https://www.trulens.org/trulens_eval/api/record/) -> Span Categories)
 
 - 2024-06-22
 
