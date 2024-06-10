@@ -22,13 +22,9 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 ## Benefits of integrations
 
-- Allow use of large ecosystem of OTEL-based tools and therefore support integration into existing work flows based on the OTEL ecosystem.
+- Allow use of the large ecosystem of OTEL-based tools and therefore support integration into existing workflows. (non-LLM) Observability workflows are likely already based on OTEL. _TruLens-Eval_-produced Spans (and possibly feedback function results) could be exported to tools such as Prometheus via [Exporters](https://opentelemetry.io/ecosystem/registry/?component=exporter&language=python). This first and easy step towards LLM observability could serve as an introduction to the wider set of _TruLens-Eval_ capabilities.
 
-  - (non-LLM) Observability workflows are likely already based on OTEL. 
-
-  - [Exporters](https://opentelemetry.io/ecosystem/registry/?component=exporter&language=python).
-
-- Integrate information recorded by OTEL compatible tools. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
+- Integrate information recorded by OTEL compatible tools into _TruLens-Eval_ and its feedback functions. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
 
 - Expand reach of observability across processes and networks. OTEL [Propagators](https://opentelemetry.io/docs/languages/python/propagation/) allow for spans information to be transmitted across process and network boundaries to integrate information from remote computations.
 
