@@ -1,8 +1,18 @@
-# Trulens-Eval/OpenTelemetry integrations
+# TruLens-Eval/OpenTelemetry integrations
 
-## What is OpenTelemetry (OTEL)
+The goal of this work is the integration of OTEL conventions, sdk, and api into TruLens-Eval. OTEL is a complex ecosystem supporting observability in software systems. We need to review aspects of OTEL relevant to this work:
 
-Related ongoing work: __OpenTelemetry Semantic Convetions for Generative AI__.
+## What is OpenTelemetry (OTEL)?
+
+- [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/). 
+
+- Python API. Specification of the above Tracing API in python. This includes some data definitions but is mostly composed of abstract classes. 
+
+- Python SDK. Implementations of some of the API specifications for observing python programs.
+
+- [Semantic Conventions](https://github.com/open-telemetry/semantic-conventions). 
+
+- [Semantic Conventions for Generative AI systems](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai).
 
 ## Goals
 
