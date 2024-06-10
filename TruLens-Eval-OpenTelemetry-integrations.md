@@ -48,26 +48,32 @@ We split OTEL integration into two related goals: integration of tracing methodo
 
 - Call stack walking (TruLens) vs. Context Variables (OTEL). OTEL instrumentation packages, at least the ones coming from within the OTEL project, do not rely on inspecting the call stack to collect the necessary information to create spans.
 
-- No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead. The approach in this integration work is thus:
+- No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead. 
 
   ```python
-  from trulens_eval.trace import Tracer, TracerProvider
-  tp = TracerProvider()
+  app1: Any # user's app
+  app2: Any # another
 
-  with tp.trace() as tracer:
-      with tracer.method() as span1:
-          print(type(span1), span1)
+  tru_app1: T < trulens_eval.App # trulens wrapper/recorder
+  tru_app2: T < trulens_eval.App # another
 
-      with tp.trace() as inner_tracer:
+  with tru_app1 as recorder1:
+      _ = app1.invoke(...) # call span 1 -> root span 1 -> global root
+      _ = app1.invoke(...) # call span 2 -> root span 2 -> global root
 
-          with tracer.method() as span2:
-              print(type(span2), span2)
+      _ = app2.invoke(...) # no spans recorded, not inside tru_app2 recording context
 
-          with inner_tracer.method() as span3:
-              print(type(span3), span3)
+      with tru_app2 as recorder2
+        _ = app.invoke(...) # call span 3 -> root span 3 -> global root
+      # call span 3 exported when tru_app2 recording context is closed
+
+      _ = app1.invoke(...) # call span 4 -> root span 4 -> global root
+  # call spans 1,2, 4 exported when tru_app1 recording context is closed
   ```
 
-  - Produce a new trace_id for each use of the _TruLens-Eval_ context manager. This trace_id will annotate all spans that are produced during the evaluation of the in-context computation (unless they include a nested TruLens context manager). TBD: whether trace_id should be used for current record_id is to be determined. 
+  The approach in this integration work is thus:
+
+  - Context manager of App is used to delineate where recording/tracing should be enabled and when records/spans should be exported to downstream (database, feedback function evaluation, OTEL exporters). 
 
   - When creating a new span, if no TruLens-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
 
