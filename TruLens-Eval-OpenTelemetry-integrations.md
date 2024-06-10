@@ -26,6 +26,44 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - Benefit 5 -- Guide standards (i.e. OTEL Semantic Convention (for GenAI)). OTEL semantic conventions feature guidance as to what is to be recorded as part of a Span under various common types of computations and under which labels these pieces of data are to be recorded. Most relevant are the [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) which describe aspects of LLM requests. While this OTEL project is in the experimental stage, keeping up with its designs will make _TruLens-Eval_-based tracing more semantically-meaningful to other tools. Further, these conventions can help guide the Span hierarchy/categorization in the library.
 
+## Span Organization
+
+While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [TruLens-Eval Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types. The current organization as included in the ongoing work in [feature/traces PR](https://github.com/truera/trulens/pull/1118) includes:
+
+- OTSpan (OTEL compatibility layer)
+
+  - Span
+
+    - SpanUntyped
+
+    - TransSpanRecord (temporary type during recording->tracing transition described in this work). Span associated with a Record and contains the existing Record container.
+
+      - SpanMethodCall -- Span associated with a method call.
+
+        - TransSpanRecordAppCall (temporary) -- Method call span whose contents is the existing RecordAppCallMethod container.
+
+          - SpanRoot
+
+          - SpanTyped
+
+            - SpanRetriever
+
+            - SpanReranker
+
+            - SpanLLM
+
+            - SpanMemory
+
+            - SpanEmbedding
+
+            - SpanTool
+
+            - SpanAgent
+
+            - SpanTask
+
+            - SpanOther
+
 ## Tasks
 
 Two major tasks split the integration work into two avenues to stage changes to existing _TruLens-Eval_ instrumentation and records while preserving compatibility of the library with existing use cases.
@@ -38,7 +76,7 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
   - Sub Task 1.3 -- Compatibility Checkpoint: Traces include OTEL Spans from across the network.
 
-- Task 2 -- OTEL-Compatible Spans and Span categorization. While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [TruLens-Eval Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types.
+- Task 2 -- OTEL-Compatible Spans and Span categorization. 
 
   - Sub Task 2.1 -- Categorize pre-recorded Records to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
@@ -66,25 +104,21 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
   - Sub Task 1.1 (OTEL-like Tracing)
 
-  - Sub Task 2.1 (
+  - Sub Task 2.1 (Record -> Span Categories)
 
 - 2024-06-22
 
-  - Sub Task 1.2
+  - Sub Task 1.2 (OTEL Spans -> TruLens-Eval)
 
-  - Sub Task 2.3
+  - Sub Task 2.3 (TruLens-Eval Spans -> OTEL tools)
 
 - 2024-06-29
 
-  - Sub Task 1.4
+  - Sub Task 1.3 (OTEL Spans --> Network --> TruLens-Eval)
+
   - (Concluding Task 1)
 
 - 2024-*-*
-
-
-
-
-  - Task 2
 
   - Task 3
 
