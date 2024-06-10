@@ -1,6 +1,8 @@
-The goal of this work is the integration of OTEL conventions, sdk, and api into _TruLens-Eval_. OTEL is a complex ecosystem supporting observability in software systems. We need to review aspects of OTEL relevant to this work:
+The goal of this work is the integration of OTEL conventions, sdk, and api into _TruLens-Eval_. 
 
 ## What is _OpenTelemetry_ (OTEL)?
+
+OTEL is a complex ecosystem supporting observability in software systems. Observability here means the process of logging a systems inputs, outputs, or other relevant behaviour in support of debugging, monitoring, other goals. We need to review aspects of OTEL relevant to this work:
 
 - [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_").
 
