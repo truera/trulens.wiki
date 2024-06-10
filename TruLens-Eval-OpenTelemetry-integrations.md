@@ -12,7 +12,7 @@ The goal of this work is the integration of OTEL conventions, sdk, and api into 
 
 - [Semantic Conventions for Generative AI systems](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai).
 
-- [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency.
+- __OUT OF SCOPE__ [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency.
 
 ## Goals
 
