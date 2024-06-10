@@ -10,13 +10,7 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - Python SDK. Implementations of some of the API specifications for observing python programs. Parts of these implementations can be directly incorporated into _TruLens-Eval_ and in some cases as replacements for functionality currently present in the library.
 
-  - Exporter
-
-  - 
-
-- [Semantic Conventions](https://github.com/open-telemetry/semantic-conventions). 
-
-- [Semantic Conventions for Generative AI systems](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai).
+- [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) and [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/llm-spans/) describe common types of computations observed as _Spans_ and fields they are to populate to describe those computations. 
 
 - __(Relevance TBD)__ [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency. Feedback in _TruLens-Eval_ are, in the general case, meant to be evaluated after and independently of an app's normal operation. For these reasons, use of metrics as part of this integrations work is uncertain.
 
@@ -24,24 +18,27 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - Allow use of the large ecosystem of OTEL-based tools and therefore support integration into existing workflows. (non-LLM) Observability workflows are likely already based on OTEL. _TruLens-Eval_-produced Spans (and possibly feedback function results) could be exported to tools such as Prometheus via [Exporters](https://opentelemetry.io/ecosystem/registry/?component=exporter&language=python). This first and easy step towards LLM observability could serve as an introduction to the wider set of _TruLens-Eval_ capabilities.
 
-- Integrate information recorded by OTEL compatible tools into _TruLens-Eval_ and its feedback functions. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
+- Integrate information recorded by OTEL compatible tools into _TruLens-Eval_ and its feedback functions. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python. This additional behaviour could be a target of feedback functions.
 
-- Expand reach of observability across processes and networks. OTEL [Propagators](https://opentelemetry.io/docs/languages/python/propagation/) allow for spans information to be transmitted across process and network boundaries to integrate information from remote computations.
+- Expand reach of observability across processes and networks. OTEL [Propagators](https://opentelemetry.io/docs/languages/python/propagation/) allow for spans information to be transmitted across process and network boundaries to integrate information from remote computations. LLM apps feature remote endpoint invocations heavily therefore this is expected to provide a big additional source of observability data and potentially feedback function targets.
 
 - Guide technical approaches to observability. Presently TruLens-Eval features instrumentation and recording implemented with techniques laden with significant tech-debt (see [TruLens-Eval Tech-Debt](https://www.trulens.org/trulens_eval/contributing/techdebt/)). Adopting standard approaches exemplified by OTEL can be expected to reduce this debt and make all aspects of TruLens-Eval more robust, more debuggable, and more extensible.
 
-- Guide standards (i.e. OTEL Semantic Convention (for GenAI)).
+- Guide standards (i.e. OTEL Semantic Convention (for GenAI)). OTEL semantic conventions feature guidance as to what is to be recorded as part of a Span under various common types of computations and under which labels these pieces of data are to be recorded. Most relevant are the [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) which describe aspects of LLM requests. While this OTEL project is in the experimental stage, keeping up with its designs will make _TruLens-Eval_-based tracing more semantically-meaningful to other tools. Further, these conventions can help guide the Span hierarchy/categorization in the library.
 
 ## Sub-Goals and Tasks
 
-Task 1. Transform and categorize pre-recorded Records to spans.
+Task 1. Tracing with Spans
+
+Sub Task 1. Transform and categorize pre-recorded Records to spans.
   
   PR: [feature/traces](https://github.com/truera/trulens/pull/1118).
 
-Task 2. Recording to uncategorized spans.
+Sub Task 2. Recording to uncategorized spans.
 
   PR: [piotrm/record_as_spans](https://github.com/truera/trulens/pull/1168).
 
-Task 3. Integrate the two work streams.
+Sub Task 3. Integrate the two work streams.
 
+Task 2. 
   
