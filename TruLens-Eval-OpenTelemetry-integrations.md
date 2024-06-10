@@ -46,7 +46,7 @@ See also [Open Telemetry Glossary](https://opentelemetry.io/docs/concepts/glossa
 
 We split OTEL integration into two related goals: integration of tracing methodology and integration of span standards. The tracing integration sub-goal is aimed at adopting OTEL language-specific methods for instrumenting and recording telemetry data. Examples of this methodology can be found in numerous packages from within the OTEL project and without. The relevant aspect of this methodology and differences between it and current _TruLens-Eval_ methodology include:
 
-- Call stack walking (TruLens) vs. Context Variables (OTEL). OTEL instrumentation packages, at least the ones coming from within the OTEL project, do not rely on inspecting the call stack to collect the necessary information to create spans.
+- Call stack walking (_TruLens-Eval_) vs. Context Variables (OTEL). OTEL instrumentation packages, at least the ones coming from within the OTEL project, do not rely on inspecting the call stack to collect the necessary information to create spans.
 
 - No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead. 
 
@@ -70,20 +70,21 @@ We split OTEL integration into two related goals: integration of tracing methodo
       _ = app1.invoke(...) # call span 4 -> root span 4 -> global root
   # call spans 1,2, 4, root spans 1, 2, 4 exported when tru_app1 recording context is closed
 
-  # Note: whether or not global root span gets exported is determined by OTEL configuration outside of TruLens. 
+  # Note: whether or not global root span gets exported is determined by OTEL configuration
+  # outside of TruLens-Eval. 
   ```
 
   The approach in this integration work is thus:
 
   - Context manager of App is used to delineate where recording/tracing should be enabled and when records/spans should be exported to downstream (database, feedback function evaluation, OTEL exporters). 
 
-  - When creating a new span, if no TruLens-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
+  - When creating a new span, if no _TruLens-Eval_-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
 
   - Each instrumented method produces a SpanMethodCall whose parent is either the SpanRoot above or some other SpanMethodCall.
 
   - When the TruLens context manager exits, additional logic is invoked to process each SpanRoot in a manner that existing Records are processed (i.e. database outputs, feedback function evaluation or queuing).
 
-- Typically static instrumentation in OTEL vs. dynamic in TruLens. That is, OTEL instrumentation is not aware of live objects/instances of a particular component type such as a Retriever component within an App. This information, however, is crucial in TruLens for properly addressing feedback function inputs. Exceptions exists such as [FastAPI Instrumentation](https://opentelemetry-python-contrib.readthedocs.io/en/latest/_modules/opentelemetry/instrumentation/fastapi.html#FastAPIInstrumentor).
+- Typically static instrumentation in OTEL vs. dynamic in _TruLens-Eval_. That is, OTEL instrumentation is not aware of live objects/instances of a particular component type such as a Retriever component within an App. This information, however, is crucial in _TruLens-Eval_ for properly addressing feedback function inputs. Exceptions exists such as [FastAPI Instrumentation](https://opentelemetry-python-contrib.readthedocs.io/en/latest/_modules/opentelemetry/instrumentation/fastapi.html#FastAPIInstrumentor).
 
 ## Data (Span) Integration
 
@@ -99,11 +100,11 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
 
     - SpanUntyped
 
-    - TransSpanRecord (temporary type during recording->tracing transition described in this work). Span associated with a Record and contains the existing Record container.
+    - TransSpanRecord (temporary type during recording->tracing transition described in this work). Span associated with a [Record](https://www.trulens.org/trulens_eval/api/record/) and contains the existing [Record](https://www.trulens.org/trulens_eval/api/record/) container.
 
       - SpanMethodCall -- Span associated with a method call.
 
-        - TransSpanRecordAppCall (temporary) -- Method call span whose contents is the existing RecordAppCallMethod container.
+        - TransSpanRecordAppCall (temporary) -- Method call span whose contents is the existing [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall) container.
 
           - SpanRoot
 
@@ -133,7 +134,7 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 - Task 1 -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize Benefit 4.
 
-  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to Records for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
+  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Recorda](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
   - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
 
@@ -141,9 +142,9 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 - Task 2 -- OTEL-Compatible Spans and Span categorization. 
 
-  - Sub Task 2.1 -- Categorize pre-recorded Records to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
+  - Sub Task 2.1 -- Categorize pre-recorded [Recorda](https://www.trulens.org/trulens_eval/api/record/) to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-  - Sub Task 2.2 -- Spans for CustomApps and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
+  - Sub Task 2.2 -- Spans for [TruCustomApps](https://www.trulens.org/trulens_eval/api/app/trucustom/) and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
   - Sub Task 2.3 -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
 
