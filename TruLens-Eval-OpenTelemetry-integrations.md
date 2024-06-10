@@ -16,15 +16,17 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - [Python SDK](https://opentelemetry.io/docs/languages/python/). Implementations of some of the API specifications for observing python programs. Parts of these implementations can be directly incorporated into _TruLens-Eval_ and in some cases as replacements for functionality currently present in the library.
 
+  A relevant component present in both the API and SDK is/are [Exporters](https://opentelemetry.io/docs/concepts/components/#exporters) which are tasked with _exporting_ spans to other tools.
+
 - [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) and [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/llm-spans/) describe common types of computations observed as _Spans_ and fields they are to populate to describe those computations. 
 
   Note that competing conventions for Span types and attributes exists like Arize's [OpenInference specs](https://github.com/Arize-ai/openinference/tree/main/spec).
 
 - __(Relevance TBD)__ [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency. Feedback in _TruLens-Eval_ are, in the general case, meant to be evaluated after and independently of an app's normal operation. For these reasons, use of metrics as part of this integrations work is uncertain.
 
-- __(Relevance TBD)__ [Collector](https://opentelemetry.io/docs/collector/)
+- __(Relevance TBD)__ [Collector](https://opentelemetry.io/docs/collector/) -- Collectors receive, process, and export observation data (i.e. spans). It may be possible to implement _TruLens-Eval_'s database and feedback function evaluation as part of the standard collector or as a collector-like component compatible with the export API.
 
-- __(Relevance TBD)__ [Logs](https://opentelemetry.io/docs/concepts/signals/logs/)
+- __(Relevance TBD)__ [Logs](https://opentelemetry.io/docs/concepts/signals/logs/) -- Logs (previously termed in OTEL as _Events_) are typical unstructured logs that can be recorded alongside the more structured spans. The uses cases for logs is alike logs in python. While OTEL-compatibility may allow _TruLens-Eval_ to receive or export logs, it is a low priority feature and its integration is presently not planned.
 
 See also [Open Telemetry Glossary](https://opentelemetry.io/docs/concepts/glossary/).
 
