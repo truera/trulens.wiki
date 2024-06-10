@@ -28,19 +28,29 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 ## Tasks
 
-Two major tasks split the integration work into two avenues to stage changes to existing _TruLens-Eval_ instrumentation and records: (Task 1) tracing in an OTEL-compatible (see Benefit 4) and (Task 2) tracing to OTEL-compatible spans (see Benefit 5). 
+Two major tasks split the integration work into two avenues to stage changes to existing _TruLens-Eval_ instrumentation and records while preserving compatibility of the library with existing use cases.
 
-- Task 1. OTEL-Compatible Tracing
+- Task 1. OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans in a manner that matches OTEL-tracing in python. This will also realize Benefit 4.
 
-  - Sub Task 2. Recording to uncategorized spans.
+  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to Records for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
-    PR: [piotrm/record_as_spans](https://github.com/truera/trulens/pull/1168).
+  - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
 
-- Task 2. Tracing to OTEL-Compatible Spans
+  - Sub Task 1.3 -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
 
-  - Sub Task 1. Transform and categorize pre-recorded Records to spans. PR: [feature/traces](https://github.com/truera/trulens/pull/1118).
+- Task 2. OTEL-Compatible Spans
 
-- Task 3. Integrate Task 1 and 2.
+  - Sub Task 2.1 -- Categorize pre-recorded Records to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-- (TBD) Task 4. Feedback functions as Metrics.
+- (Task 1, Task 2) -> Task 3 -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible spans. 
+
+  - Sub Task 3.1 -- Direct OTEL-compatible tracing to OTEL-compatible Spans.
+
+  - Sub Task 3.2 -- Categorization of Spans. Note that categorization is intentionally separated from the above sub tasks as categorization may involve computational effort that might otherwise burden the instrumented apps.
+
+  - Sub Task 3.3 -- 
+
+- (TBD, Task 3) -> Task 4. Compatibility with Record, RecordAppCallMethod. The use of the existing data structures post-integration is to be determined. Conversions for backwards compatibility may be necessary to limit negative impact on existing users.
+
+- (TBD, Task 3) -> Task 5. Feedback functions as Metrics. 
   
