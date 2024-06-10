@@ -6,13 +6,19 @@ OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) de
 
 - [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_").
 
-- Python API. Specification of the above Tracing API in python. This includes some data definitions but is mostly composed of abstract classes. 
+- [Python API](https://opentelemetry.io/docs/languages/python/). Specification of the above Tracing API in python. This includes some data definitions but is mostly composed of abstract classes. 
 
-- Python SDK. Implementations of some of the API specifications for observing python programs. Parts of these implementations can be directly incorporated into _TruLens-Eval_ and in some cases as replacements for functionality currently present in the library.
+- [Python SDK](https://opentelemetry.io/docs/languages/python/). Implementations of some of the API specifications for observing python programs. Parts of these implementations can be directly incorporated into _TruLens-Eval_ and in some cases as replacements for functionality currently present in the library.
 
 - [Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/) and [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/llm-spans/) describe common types of computations observed as _Spans_ and fields they are to populate to describe those computations. 
 
 - __(Relevance TBD)__ [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency. Feedback in _TruLens-Eval_ are, in the general case, meant to be evaluated after and independently of an app's normal operation. For these reasons, use of metrics as part of this integrations work is uncertain.
+
+- __(Relevance TBD)__ [Collector](https://opentelemetry.io/docs/collector/)
+
+- __(Relevance TBD)__ [Logs](https://opentelemetry.io/docs/concepts/signals/logs/)
+
+See also [Open Telemetry Glossary](https://opentelemetry.io/docs/concepts/glossary/).
 
 ## Benefits of integrations
 
