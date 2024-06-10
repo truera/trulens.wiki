@@ -32,15 +32,15 @@ See also [Open Telemetry Glossary](https://opentelemetry.io/docs/concepts/glossa
 
 ## Benefits of integrations
 
-- Benefit 1 -- Allow use of the large ecosystem of OTEL-based tools and therefore support integration into existing workflows. (non-LLM) Observability workflows are likely already based on OTEL. _TruLens-Eval_-produced Spans (and possibly feedback function results) could be exported to tools such as Prometheus via [Exporters](https://opentelemetry.io/ecosystem/registry/?component=exporter&language=python). This first and easy step towards LLM observability could serve as an introduction to the wider set of _TruLens-Eval_ capabilities.
+- __Benefit 1__ -- Allow use of the large ecosystem of OTEL-based tools and therefore support integration into existing workflows. (non-LLM) Observability workflows are likely already based on OTEL. _TruLens-Eval_-produced Spans (and possibly feedback function results) could be exported to tools such as Prometheus via [Exporters](https://opentelemetry.io/ecosystem/registry/?component=exporter&language=python). This first and easy step towards LLM observability could serve as an introduction to the wider set of _TruLens-Eval_ capabilities.
 
-- Benefit 2 -- Integrate information recorded by OTEL compatible tools into _TruLens-Eval_ and its feedback functions. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python. This additional behaviour could be a target of feedback functions.
+- __Benefit 2__ -- Integrate information recorded by OTEL compatible tools into _TruLens-Eval_ and its feedback functions. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python. This additional behaviour could be a target of feedback functions.
 
-- Benefit 3 -- Expand reach of observability across processes and networks. OTEL [Propagators](https://opentelemetry.io/docs/languages/python/propagation/) allow for spans information to be transmitted across process and network boundaries to integrate information from remote computations. LLM apps feature remote endpoint invocations heavily therefore this is expected to provide a big additional source of observability data and potentially feedback function targets.
+- __Benefit 3__ -- Expand reach of observability across processes and networks. OTEL [Propagators](https://opentelemetry.io/docs/languages/python/propagation/) allow for spans information to be transmitted across process and network boundaries to integrate information from remote computations. LLM apps feature remote endpoint invocations heavily therefore this is expected to provide a big additional source of observability data and potentially feedback function targets.
 
-- Benefit 4 -- Guide technical approaches to observability. Presently TruLens-Eval features instrumentation and recording implemented with techniques laden with significant tech-debt (see [TruLens-Eval Tech-Debt](https://www.trulens.org/trulens_eval/contributing/techdebt/)). Adopting standard approaches exemplified by OTEL can be expected to reduce this debt and make all aspects of TruLens-Eval more robust, more debuggable, and more extensible.
+- __Benefit 4__ -- Guide technical approaches to observability. Presently TruLens-Eval features instrumentation and recording implemented with techniques laden with significant tech-debt (see [_TruLens-Eval_ Tech-Debt](https://www.trulens.org/trulens_eval/contributing/techdebt/)). Adopting standard approaches exemplified by OTEL can be expected to reduce this debt and make all aspects of TruLens-Eval more robust, more debuggable, and more extensible.
 
-- Benefit 5 -- Guide standards (i.e. OTEL Semantic Convention (for GenAI)). OTEL semantic conventions feature guidance as to what is to be recorded as part of a Span under various common types of computations and under which labels these pieces of data are to be recorded. Most relevant are the [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) which describe aspects of LLM requests. While this OTEL project is in the experimental stage, keeping up with its designs will make _TruLens-Eval_-based tracing more semantically-meaningful to other tools. Further, these conventions can help guide the Span hierarchy/categorization in the library.
+- __Benefit 5__ -- Guide standards (i.e. OTEL Semantic Convention (for GenAI)). OTEL semantic conventions feature guidance as to what is to be recorded as part of a Span under various common types of computations and under which labels these pieces of data are to be recorded. Most relevant are the [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) which describe aspects of LLM requests. While this OTEL project is in the experimental stage, keeping up with its designs will make _TruLens-Eval_-based tracing more semantically-meaningful to other tools. Further, these conventions can help guide the Span hierarchy/categorization in the library.
 
 ## Tracing Integration
 
@@ -71,14 +71,14 @@ We split OTEL integration into two related goals: integration of tracing methodo
   # call spans 1,2, 4, root spans 1, 2, 4 exported when tru_app1 recording context is closed
 
   # Note: whether or not global root span gets exported is determined by OTEL configuration
-  # outside of TruLens-Eval. 
+  # outside of _TruLens-Eval_. 
   ```
 
   The approach in this integration work is thus:
 
   - Context manager of App is used to delineate where recording/tracing should be enabled and when records/spans should be exported to downstream (database, feedback function evaluation, OTEL exporters). 
 
-  - When creating a new span, if no _TruLens-Eval_-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing TruLens tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
+  - When creating a new span, if no _TruLens-Eval_-managed parent span exists, create a SpanRoot (see Data Integration below). Link the new span to SpanRoot as its parent. This corresponds to the creation of a new Record in the existing _TruLens-Eval_ tracing implementation. Note that an OTEL parent span is assumed to always exist and thus this SpanRoot is linked to the global parent to achieve Benefit 1.
 
   - Each instrumented method produces a SpanMethodCall whose parent is either the SpanRoot above or some other SpanMethodCall.
 
@@ -88,11 +88,11 @@ We split OTEL integration into two related goals: integration of tracing methodo
 
 ## Data (Span) Integration
 
-OTEL stores telemetry primarily in a Span container with an open-ended set of attribute values. _TruLens-Eval_ stores similar information across Records which themselves contain RecordAppCall containers for each method invocation. 
+OTEL stores telemetry primarily in a Span container with an open-ended set of attribute values. _TruLens-Eval_ stores similar information across [Records](https://www.trulens.org/trulens_eval/api/record/) which themselves contain [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall) containers for each method invocation. 
 
 ### Span Organization
 
-While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [TruLens-Eval Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types. The current organization as included in the ongoing work in [feature/traces PR](https://github.com/truera/trulens/pull/1118) includes:
+While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [_TruLens-Eval_ Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types. The current organization as included in the ongoing work in [feature/traces PR](https://github.com/truera/trulens/pull/1118) includes:
 
 - OTSpan (OTEL compatibility layer)
 
@@ -132,9 +132,9 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
 
 Two major tasks split the integration work into two avenues to stage changes to existing _TruLens-Eval_ instrumentation and records while preserving compatibility of the library with existing use cases.
 
-- Task 1 -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize Benefit 4.
+- Task 1 -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize __Benefit 4__.
 
-  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Recorda](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
+  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Records](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
   - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
 
