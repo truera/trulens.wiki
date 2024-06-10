@@ -2,7 +2,7 @@ The goal of this work is the integration of OTEL conventions, sdk, and api into 
 
 ## What is OpenTelemetry (OTEL)?
 
-- [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("tracing") and the format of records ("spans").
+- [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_").
 
 - Python API. Specification of the above Tracing API in python. This includes some data definitions but is mostly composed of abstract classes. 
 
@@ -20,7 +20,7 @@ The goal of this work is the integration of OTEL conventions, sdk, and api into 
 
 - Integrate information recorded by OTEL compatible tools. Presenting TruLens-Eval relevant Spans alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their App's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
 
-- Guide technical approaches to observability.
+- Guide technical approaches to observability. Presently TruLens-Eval features instrumentation and recording implemented with techniques laden with significant tech-debt (see [TruLens-Eval Tech-Debt](https://www.trulens.org/trulens_eval/contributing/techdebt/)). Adopting standard approaches exemplified by OTEL can be expected to reduce this debt and make all aspects of TruLens-Eval more robust, more debuggable, and more extensible.
 
 - Guide standards (i.e. OTEL Semantic Convention (for GenAI)).
 
