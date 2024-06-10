@@ -36,15 +36,17 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
   - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
 
-  - Sub Task 1.3 -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
+  - Sub Task 1.3 -- Compatibility Checkpoint: Traces include OTEL Spans from across the network.
 
-- Task 2 -- OTEL-Compatible Spans and Span organization.
+- Task 2 -- OTEL-Compatible Spans and Span categorization. While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [TruLens-Eval Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types.
 
   - Sub Task 2.1 -- Categorize pre-recorded Records to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-- (Task 1, Task 2) -> Task 3 -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
+  - Sub Task 2.2 -- Spans for CustomApps and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-  - Sub Task 3.1 -- Spans for CustomApps and custom instrumentation. 
+  - Sub Task 2.3 -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
+
+- (Task 1, Task 2) -> Task 3 -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
 
   - Sub Task 3.2 -- Direct OTEL-compatible tracing to OTEL-compatible Spans.
 
@@ -56,20 +58,31 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 ### Timeline
 
+- 2024-06-07
+
+  - Sub Task 2.2 (CustomApp -> OTEL Span)
+
 - 2024-06-15
 
-  - Sub Task 1.1
+  - Sub Task 1.1 (OTEL-like Tracing)
+
+  - Sub Task 2.1 (
 
 - 2024-06-22
 
   - Sub Task 1.2
 
+  - Sub Task 2.3
+
 - 2024-06-29
 
-  - Sub Task 1.3
+  - Sub Task 1.4
   - (Concluding Task 1)
 
 - 2024-*-*
+
+
+
 
   - Task 2
 
