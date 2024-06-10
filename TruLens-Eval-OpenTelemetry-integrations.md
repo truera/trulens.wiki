@@ -42,7 +42,21 @@ See also [Open Telemetry Glossary](https://opentelemetry.io/docs/concepts/glossa
 
 - Benefit 5 -- Guide standards (i.e. OTEL Semantic Convention (for GenAI)). OTEL semantic conventions feature guidance as to what is to be recorded as part of a Span under various common types of computations and under which labels these pieces of data are to be recorded. Most relevant are the [Semantic Conventions for Generative AI systems](https://opentelemetry.io/docs/specs/semconv/gen-ai/) which describe aspects of LLM requests. While this OTEL project is in the experimental stage, keeping up with its designs will make _TruLens-Eval_-based tracing more semantically-meaningful to other tools. Further, these conventions can help guide the Span hierarchy/categorization in the library.
 
-## Span Organization
+## Tracing Integration
+
+We split OTEL integration into two related goals: integration of tracing methodology and integration of span standards. The tracing integration sub-goal is aimed at adopting OTEL language-specific methods for instrumenting and recording telemetry data. Examples of this methodology can be found in numerous packages from within the OTEL project and without. The relevant aspect of this methodology and differences between it and current _TruLens-Eval_ methodology include:
+
+- Call stack walking (TruLens) vs. Context Variables (OTEL). OTEL instrumentation packages, at least the ones coming from within the OTEL project, do not rely on inspecting the call stack to collect the necessary information to create spans.
+
+- No notion of main/root method call in OTEL. (TBD) OTEL features a global root trace instead.
+
+- Typically static instrumentation in OTEL vs. dynamic in TruLens. That is, OTEL instrumentation is not aware of live objects/instances of a particular component type such as a Retriever component within an App. This information, however, is crucial in TruLens for properly addressing feedback function inputs.
+
+## Data (Span) Integration
+
+OTEL stores telemetry primarily in a Span container with an open-ended set of attribute values. _TruLens-Eval_ stores similar information across Records which themselves contain RecordAppCall containers for each method invocation. 
+
+### Span Organization
 
 While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [TruLens-Eval Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types. The current organization as included in the ongoing work in [feature/traces PR](https://github.com/truera/trulens/pull/1118) includes:
 
