@@ -132,61 +132,63 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
 
 Two major tasks split the integration work into two avenues to stage changes to existing _TruLens-Eval_ instrumentation and records while preserving compatibility of the library with existing use cases.
 
-- Task 1 -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize __Benefit 4__.
+- __Task 1__ -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize __Benefit 4__.
 
-  - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Records](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
+  - _Sub Task 1.1_ -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to [Records](https://www.trulens.org/trulens_eval/api/record/) for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
-  - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
+  - _Sub Task 1.2_ -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
 
-  - Sub Task 1.3 -- Compatibility Checkpoint: Traces include OTEL Spans from across the network.
+  - _Sub Task 1.3_ -- Compatibility Checkpoint: Traces include OTEL Spans from across the network.
 
-- Task 2 -- OTEL-Compatible Spans and Span categorization. 
+- __Task 2__ -- OTEL-Compatible Spans and Span categorization. 
 
-  - Sub Task 2.1 -- Categorize pre-recorded [Recorda](https://www.trulens.org/trulens_eval/api/record/) to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
+  - _Sub Task 2.1_ -- Categorize pre-recorded [Recorda](https://www.trulens.org/trulens_eval/api/record/) to Spans. This should realize Benefit 5. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-  - Sub Task 2.2 -- Spans for [TruCustomApps](https://www.trulens.org/trulens_eval/api/app/trucustom/) and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
+  - _Sub Task 2.2_ -- Spans for [TruCustomApps](https://www.trulens.org/trulens_eval/api/app/trucustom/) and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
-  - Sub Task 2.3 -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
+  - _Sub Task 2.3_ -- Compatibility Checkpoint: Traces exported via OTEL and operational in existing tools. Prometheus or OpenSearch may be used for evaluating this checkpoint.
 
-- (Task 1, Task 2) -> Task 3 -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
+- (__Task 1__, __Task 2__) -> __Task 3__ -- Integrate Tasks 1 and 2 into one coherent system with no Record intermediary. That is, trace computations via OTEL-compatible methodology directly into OTEL-compatible Spans. 
 
-  - Sub Task 3.2 -- Direct OTEL-compatible tracing to OTEL-compatible Spans.
+  - _Sub Task 3.2_ -- Direct OTEL-compatible tracing to OTEL-compatible Spans.
 
-  - Sub Task 3.3 -- Categorization of Spans. Note that categorization is intentionally separated from the above sub tasks as categorization may involve computational effort that might otherwise burden the instrumented apps.
+  - _Sub Task 3.3_ -- Categorization of Spans. Note that categorization is intentionally separated from the above sub tasks as categorization may involve computational effort that might otherwise burden the instrumented apps.
 
-- (TBD, Task 3) -> Task 4. Compatibility with Record, RecordAppCallMethod. The use of the existing data structures post-integration is to be determined. Conversions for backwards compatibility may be necessary to limit negative impact on existing users.
+- (TBD, __Task 3__) -> __Task 4__. Compatibility with Record, RecordAppCallMethod. The use of the existing data structures post-integration is to be determined. Conversions for backwards compatibility may be necessary to limit negative impact on existing users.
 
-- (TBD, Task 3) -> Task 5. Feedback functions as Metrics. 
+- (TBD, __Task 3__) -> __Task 5__. Feedback functions as Metrics. 
 
 ### Timeline
 
 - 2024-06-07
 
-  - Sub Task 2.2 (CustomApp -> OTEL Span)
+  - _Sub Task 2.2_ (TruCustomApp -> OTEL Span)
 
 - 2024-06-15
 
-  - Sub Task 1.1 (OTEL-like Tracing)
+  - _Sub Task 1.1_ (OTEL-like Tracing)
 
-  - Sub Task 2.1 (Record -> Span Categories)
+  - _Sub Task 2.1_ (Record -> Span Categories)
 
 - 2024-06-22
 
-  - Sub Task 1.2 (OTEL Spans -> TruLens-Eval)
+  - _Sub Task 1.2_ (OTEL Spans -> _TruLens-Eval_)
 
-  - Sub Task 2.3 (TruLens-Eval Spans -> OTEL tools)
+  - _Sub Task 2.3_ (_TruLens-Eval_ Spans -> OTEL tools)
 
 - 2024-06-29
 
-  - Sub Task 1.3 (OTEL Spans --> Network --> TruLens-Eval)
+  - _Sub Task 1.3_ (OTEL Spans --> Network --> _TruLens-Eval_)
 
-  - (Concluding Task 1)
+  - __Task 1__
 
 - 2024-?-?
 
-  - Task 3
+  - __Task 2__
 
-  - Task 4
+  - __Task 3__
 
-  - Task 5
+  - __Task 4__
+
+  - __Task 5__
 
