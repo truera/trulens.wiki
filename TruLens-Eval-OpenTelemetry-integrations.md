@@ -1,6 +1,6 @@
-The goal of this work is the integration of OTEL conventions, sdk, and api into TruLens-Eval. OTEL is a complex ecosystem supporting observability in software systems. We need to review aspects of OTEL relevant to this work:
+The goal of this work is the integration of OTEL conventions, sdk, and api into _TruLens-Eval_. OTEL is a complex ecosystem supporting observability in software systems. We need to review aspects of OTEL relevant to this work:
 
-## What is OpenTelemetry (OTEL)?
+## What is _OpenTelemetry_ (OTEL)?
 
 - [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_").
 
@@ -12,13 +12,15 @@ The goal of this work is the integration of OTEL conventions, sdk, and api into 
 
 - [Semantic Conventions for Generative AI systems](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai).
 
+- [Metrics](https://opentelemetry.io/docs/concepts/signals/metrics/). OTEL also features metrics as part of its design. While this resembles feedback functions to some degree, it refers to results of run-time observations which may not be applicable to feedback functions due to their cost and latency.
+
 ## Goals
 
 ## Benefits of integrations
 
 - Allow use of large ecosystem of OTEL-based tools.
 
-- Integrate information recorded by OTEL compatible tools. Presenting TruLens-Eval relevant Spans alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their App's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
+- Integrate information recorded by OTEL compatible tools. Presenting _TruLens-Eval_-relevant _Spans_ alongside/including/or as part of Spans recorded by OTEL or other OTEL-compatible tools will give the user additional context of their app's behaviour. See [OTEL Instrumentation Registry for Python](https://opentelemetry.io/ecosystem/registry/?language=python&component=instrumentation) for a list of python libraries having an OTEL instrumentation. Also note [automatic instrumentation](https://opentelemetry.io/docs/languages/python/automatic/) utility included in OTEL for python.
 
 - Guide technical approaches to observability. Presently TruLens-Eval features instrumentation and recording implemented with techniques laden with significant tech-debt (see [TruLens-Eval Tech-Debt](https://www.trulens.org/trulens_eval/contributing/techdebt/)). Adopting standard approaches exemplified by OTEL can be expected to reduce this debt and make all aspects of TruLens-Eval more robust, more debuggable, and more extensible.
 
