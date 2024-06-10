@@ -32,8 +32,6 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 - Task 1 -- OTEL-Compatible Tracing. Modify instrumentation and tracing to produce spans (and records for backwards compatibility) in a manner that matches OTEL-tracing in python. This will also realize Benefit 4.
 
-  (ETA: 2024-06-29)
-
   - Sub Task 1.1 -- Recording to uncategorized spans. In this task, the exiting Records and RecordAppCallMethod structures are conveyed by traced but uncategorized spans. These spans are then converted to Records for compatibility with users and the rest of the code base. This is part of the [piotrm/record_as_spans PR](https://github.com/truera/trulens/pull/1168).
 
   - Sub Task 1.2 -- Compatibility Checkpoint: Traces include OTEL Spans produced by other libraries.
@@ -57,3 +55,27 @@ Two major tasks split the integration work into two avenues to stage changes to 
 - (TBD, Task 3) -> Task 5. Feedback functions as Metrics. 
 
 ### Timeline
+
+- 2024-06-15
+
+  - Sub Task 1.1
+
+- 2024-06-22
+
+  - Sub Task 1.2
+
+- 2024-06-29
+
+  - Sub Task 1.3
+  - (Concluding Task 1)
+
+- 2024-*-*
+
+  - Task 2
+
+  - Task 3
+
+  - Task 4
+
+  - Task 5
+
