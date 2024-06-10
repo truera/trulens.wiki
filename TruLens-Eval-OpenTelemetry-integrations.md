@@ -4,7 +4,13 @@ The goal of this work is the integration of OTEL conventions, sdk, and api into 
 
 OTEL is a complex ecosystem of open-source (part of Cloud Native Foundations) designs and tools supporting observability in software systems. Observability here means the process of logging a systems inputs, outputs, or other relevant behaviour in support of debugging, monitoring, other goals. Aspects of OTEL relevant to this work:
 
-- [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_").
+- [Tracing API](https://opentelemetry.io/docs/specs/otel/trace/api/) -- a language agnostic specification of recording computations ("_tracing_") and the format of records ("_spans_"). Some components of the specification closely correspond to components of _TruLens-Eval_:
+
+  - Instrumentation concepts are identical in [OTEL](https://opentelemetry.io/docs/concepts/instrumentation/) and [_TruLens-Eval_](https://www.trulens.org/trulens_eval/tracking/instrumentation/).
+
+  - [OTEL Span](https://opentelemetry.io/docs/specs/otel/trace/api/#span) <-> [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall)
+
+  - [OTEL Trace(r)](https://opentelemetry.io/docs/specs/otel/trace/api/#tracer) <-> [Record](https://www.trulens.org/trulens_eval/api/record/). Note that trace is not a data structure in OTEL but rather a term referring to a collection of Spans.
 
 - [Python API](https://opentelemetry.io/docs/languages/python/). Specification of the above Tracing API in python. This includes some data definitions but is mostly composed of abstract classes. 
 
