@@ -96,21 +96,21 @@ OTEL stores telemetry primarily in a Span container with an open-ended set of at
 
 While OTEL does not offer a hierarchy or organization of spans (though note Semantic Conventions above), the use cases in _TruLens-Eval_ require the library to understand what a recorded computation or span corresponds to from among a collection of known tasks involved in implementations of common app components (see [_TruLens-Eval_ Glossary](https://www.trulens.org/trulens_eval/getting_started/core_concepts/#glossary). These understanding is both presented to the user and also as a foundation of evaluation using feedback functions. Each feedback function applies to components of different types. The current organization as included in the ongoing work in [feature/traces PR](https://github.com/truera/trulens/pull/1118) includes:
 
-- OTSpan (OTEL compatibility layer)
+- `OTSpan` (OTEL compatibility layer)
 
-  - Span
+  - `Span`
 
-    - SpanUntyped
+    - `SpanUntyped`
 
-    - TransSpanRecord (temporary type during recording->tracing transition described in this work). Span associated with a [Record](https://www.trulens.org/trulens_eval/api/record/) and contains the existing [Record](https://www.trulens.org/trulens_eval/api/record/) container.
+    - `TransSpanRecord` (temporary type during recording->tracing transition described in this work). Span associated with a [Record](https://www.trulens.org/trulens_eval/api/record/) and contains the existing [Record](https://www.trulens.org/trulens_eval/api/record/) container. This subclass will be eliminated after integration work is complete.
 
-      - SpanMethodCall -- Span associated with a method call.
+      - `SpanRoot`
 
-        - TransSpanRecordAppCall (temporary) -- Method call span whose contents is the existing [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall) container.
+      - `SpanMethodCall` -- Span associated with a method call.
 
-          - SpanRoot
+        - `TransSpanRecordAppCall` (temporary) -- Method call span whose contents is the existing [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall) container. This subclass will be eliminated after the integration work is complete.
 
-          - SpanTyped
+          - `SpanTyped`
 
             - Categorized spans as per the Traces PRD.
 
