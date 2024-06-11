@@ -128,7 +128,7 @@ Two major tasks split the integration work into two avenues to stage changes to 
 
 - __Task 2__ -- OTEL-Compatible Spans and Span categorization. 
 
-  - _Sub Task 2.1_ -- Categorize pre-recorded [Recorda](https://www.trulens.org/trulens_eval/api/record/) to Spans. This should realize __Benefit 5__. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
+  - _Sub Task 2.1_ -- Categorize pre-recorded [Records](https://www.trulens.org/trulens_eval/api/record/) to Spans. This should realize __Benefit 5__. This is part of the [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
   - _Sub Task 2.2_ -- Spans for [TruCustomApps](https://www.trulens.org/trulens_eval/api/app/trucustom/) and custom instrumentation. One approach for this is prototyped in [feature/traces PR](https://github.com/truera/trulens/pull/1118).
 
