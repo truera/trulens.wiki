@@ -100,8 +100,6 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
 
   - `Span`
 
-    - `SpanUntyped`
-
     - `TransSpanRecord` (temporary type during recording->tracing transition described in this work). Span associated with a [Record](https://www.trulens.org/trulens_eval/api/record/) and contains the existing [Record](https://www.trulens.org/trulens_eval/api/record/) container. This subclass will be eliminated after integration work is complete.
 
       - `SpanRoot`
@@ -109,6 +107,8 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
       - `SpanMethodCall` -- Span associated with a method call.
 
         - `TransSpanRecordAppCall` (temporary) -- Method call span whose contents is the existing [RecordAppCall](https://www.trulens.org/trulens_eval/api/record/#trulens_eval.schema.record.RecordAppCall) container. This subclass will be eliminated after the integration work is complete.
+
+          - `SpanUntyped`
 
           - `SpanTyped`
 
