@@ -112,23 +112,7 @@ While OTEL does not offer a hierarchy or organization of spans (though note Sema
 
           - SpanTyped
 
-            - SpanRetriever
-
-            - SpanReranker
-
-            - SpanLLM
-
-            - SpanMemory
-
-            - SpanEmbedding
-
-            - SpanTool
-
-            - SpanAgent
-
-            - SpanTask
-
-            - SpanOther
+            - Categorized spans as per the Traces PRD.
 
 ## Tasks
 
