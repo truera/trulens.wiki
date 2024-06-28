@@ -6,6 +6,10 @@
 
 ## Work Streams
 
+### Additional feedback functions
+
+- Safety with LlamaGuard
+
 ### OpenTelemetry interfaces
 
 - Goal: Export records to otel.
