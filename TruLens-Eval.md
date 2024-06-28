@@ -6,6 +6,16 @@
 
 ## Work Streams
 
+### Features
+
+- Conversation/session tracking, display, feedbacks.
+
+### Feedback analysis interfaces
+
+- Correlations between feedback results.
+
+- Feedback clustering (f1, f2 behave similarly, f3, f4 behave similarly).
+
 ### Additional feedback functions
 
 - Safety with LlamaGuard
