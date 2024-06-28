@@ -16,6 +16,10 @@
 
 - Feedback clustering (f1, f2 behave similarly, f3, f4 behave similarly).
 
+- Derived metrics/feedbacks: e.g. "Does high context relevance imply low abstain?"
+
+- Statistical validity computation and presentation.
+
 ### Additional feedback functions
 
 - Safety with LlamaGuard
